@@ -432,7 +432,8 @@ html.tabs-on .tabpanel{display:none}
 html.tabs-on .tabpanel.is-active{display:block}
 .tabpanel:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 @media (max-width:620px){
-  .tablist{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:thin}
+  .tablist{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:none;-ms-overflow-style:none}
+  .tablist::-webkit-scrollbar{display:none;height:0}
   .tablist button{flex:none}
 }
 .plist{display:grid;gap:0;margin:16px 0 0;padding:0;list-style:none}
