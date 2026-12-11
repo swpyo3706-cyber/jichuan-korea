@@ -245,6 +245,7 @@ form .btn[disabled]{opacity:.72;cursor:progress}
 .form-error{font-size:13px;font-weight:700;color:#B42318;background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:9px 12px;margin:0}
 .form-done{display:grid;gap:10px;padding:22px;border-radius:14px;background:#F0F9F4;border:1px solid #BFE6D0}
 .form-done h3{font-size:18px;color:#14532D;margin:0}
+.form-done[hidden],.form-error[hidden]{display:none!important}
 .form-done p{font-size:14.5px;color:#254B36;margin:0}
 .form-done a{font-weight:700;color:#14532D}
 
