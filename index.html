@@ -343,7 +343,14 @@ form{display:grid;gap:12px}
 .two{display:grid;gap:12px}
 @media (min-width:560px){.two{grid-template-columns:1fr 1fr}}
 form .btn{margin-top:4px}
-.form-note{font-size:12.5px;color:var(--muted);margin:0}
+form .btn[disabled]{opacity:.72;cursor:progress}
+.form-note{font-size:12.5px;color:var(--muted);margin:0;line-height:1.7}
+.jc-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.form-error{font-size:13px;font-weight:700;color:#B42318;background:#FEF3F2;border:1px solid #FECDCA;border-radius:10px;padding:9px 12px;margin:0}
+.form-done{display:grid;gap:10px;padding:22px;border-radius:14px;background:#F0F9F4;border:1px solid #BFE6D0;margin-top:12px}
+.form-done h3{font-size:18px;color:#14532D;margin:0}
+.form-done p{font-size:14.5px;color:#254B36;margin:0}
+.form-done a{font-weight:700;color:#14532D}
 
 /* footer */
 .footer{background:var(--navy);color:#C9D9E7;padding:44px 0 30px;font-size:13.5px}
@@ -896,6 +903,7 @@ html.tabs-on .tabpanel.is-active{display:block}
       <p>
         상담 → 공작물·가공 목표 확인 → 지그 설계 → 시험 가공 → 견적·납기.
         연마기(JC-LT150)의 국내 도입 상담·견적·기술지원은 지천화학코리아가 맡습니다.
+        사양 전체와 가공 방식 비교, 연마 영상은 <a href="/afm/">JC-LT150 전용 페이지</a>에서 한 번에 보실 수 있습니다.
         <a href="tel:+82517114916">051-711-4916</a> · <a href="tel:+821039078527">010-3907-8527</a> · <a href="mailto:jichuan@jichuan-chemical.co.kr">jichuan@jichuan-chemical.co.kr</a>
       </p>
     </div>
@@ -993,6 +1001,7 @@ html.tabs-on .tabpanel.is-active{display:block}
     <p class="note">
       용량 규격 200 L · 25 L · 5 L · 1 L · 450 mL. 환기가 잘 되는 곳에 보관하고, 물과의 접촉을 피하며,
       누설되지 않도록 진공을 유지합니다. JCD-018은 물질안전보건자료(SDS)를 제공합니다.
+      모델별 선택 기준과 삼성중공업 실측 사례는 <a href="/jcd/">JCD 전용 페이지</a>에 정리해 두었습니다.
     </p>
   </div>
 </section>
@@ -1705,7 +1714,8 @@ html.tabs-on .tabpanel.is-active{display:block}
       </div>
       <div class="panel">
         <h3>기술 상담·견적 문의</h3>
-        <form id="contactForm">
+        <form id="contactForm" data-jc-lead-form data-product="기타">
+          <input class="jc-hp" type="text" name="jc_honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="two">
             <div class="field">
               <label for="fName">성함 *</label>
@@ -1728,7 +1738,7 @@ html.tabs-on .tabpanel.is-active{display:block}
             <label for="fTopic">문의 유형</label>
             <select id="fTopic" name="topic">
               <option>유체 연마기 (AFM · JC-LT150)</option>
-              <option>무정전 활선 세정 (JCD)</option>
+              <option>무정전 활선 절연세정 (JCD-012·018·026)</option>
               <option>설비 정밀 세정 · 현장 진단</option>
               <option>표면처리 화학</option>
               <option>기타</option>
@@ -1738,12 +1748,18 @@ html.tabs-on .tabpanel.is-active{display:block}
             <label for="fMsg">문의 내용 *</label>
             <textarea id="fMsg" name="message" required placeholder="설비 종류, 오염 상태, 공작물과 가공 목표, 희망 일정 등을 적어 주시면 더 정확한 안내가 가능합니다."></textarea>
           </div>
-          <button class="btn btn--primary" type="submit">메일로 문의 보내기</button>
+          <p class="form-error" data-jc-form-error hidden></p>
+          <button class="btn btn--primary" type="submit">문의 접수하기</button>
           <p class="form-note">
-            작성한 내용은 이 브라우저에서 메일 앱으로 넘겨집니다. 서버에 저장되지 않습니다.
+            적어 주신 내용은 지천화학코리아 문의함으로 바로 접수되며, 방문 경로(광고·검색·SNS)가 함께 기록됩니다.
             급하시면 <a href="tel:+82517114916">051-711-4916</a>, <a href="tel:+821039078527">010-3907-8527</a>로 전화 주십시오.
           </p>
         </form>
+        <div class="form-done" data-jc-form-done hidden>
+          <h3>접수되었습니다</h3>
+          <p>남겨 주신 연락처로 담당자가 확인 후 연락드립니다. 영업일 기준 1일 안에 회신드리며, 급하신 건은 전화가 가장 빠릅니다.</p>
+          <p><a href="tel:+82517114916">051-711-4916</a> · <a href="tel:+821039078527">010-3907-8527</a> · <a href="mailto:jichuan@jichuan-chemical.co.kr">jichuan@jichuan-chemical.co.kr</a></p>
+        </div>
       </div>
     </div>
   </div>
@@ -1794,8 +1810,8 @@ html.tabs-on .tabpanel.is-active{display:block}
         <h4>Site</h4>
         <ul class="f-links">
           <li><a href="#about">회사 소개</a></li>
-          <li><a href="#afm">유체 연마기 JC-LT150</a></li>
-          <li><a href="#jcd">절연세정제 JCD</a></li>
+          <li><a href="#afm">유체 연마기 JC-LT150</a> · <a href="/afm/">전용 페이지</a></li>
+          <li><a href="#jcd">절연세정제 JCD</a> · <a href="/jcd/">전용 페이지</a></li>
           <li><a href="#lineup">제품 라인업 7종</a></li>
           <li><a href="#apps">적용 산업 9분야</a></li>
           <li><a href="#video">시공·가공 영상</a></li>
@@ -1877,34 +1893,10 @@ html.tabs-on .tabpanel.is-active{display:block}
     document.documentElement.classList.add('tabs-on');
   });
 
-  var form = document.getElementById('contactForm');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
-      var name = val('fName'), company = val('fCompany'), phone = val('fPhone');
-      var email = val('fEmail'), topic = val('fTopic'), msg = val('fMsg');
-      if (!name || !phone || !msg) {
-        alert('성함, 연락처, 문의 내용을 적어 주십시오.');
-        return;
-      }
-      var subject = '[지천화학코리아 문의] ' + topic + ' — ' + name;
-      var body = [
-        '문의 유형: ' + topic,
-        '성함: ' + name,
-        company ? '회사/소속: ' + company : '',
-        '연락처: ' + phone,
-        email ? '이메일: ' + email : '',
-        '',
-        '문의 내용:',
-        msg
-      ].filter(function (line) { return line !== ''; }).join('\r\n');
-      window.location.href = 'mailto:jichuan@jichuan-chemical.co.kr'
-        + '?subject=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent(body);
-    });
-  }
 })();
 </script>
+<script src="assets/tracking-config.js"></script>
+<script src="assets/tracking.js"></script>
+<script src="assets/lead-form.js"></script>
 </body>
 </html>
