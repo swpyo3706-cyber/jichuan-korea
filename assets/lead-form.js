@@ -30,7 +30,7 @@
   }
 
   /* ---------- 1. 유입 채널 기록 ---------- */
-  var pagePath = location.pathname + location.search;
+  var pagePath = location.pathname;
   var sess = readJSON(ss, 'jc_session');
   if (!sess) {
     sess = { landing_page: pagePath, referrer: document.referrer || '' };
@@ -83,40 +83,33 @@
       if (payload[k] !== undefined && payload[k] !== null) body.append(entries[k], payload[k]);
     });
     var url = CFG.leadEndpoint;
-    return new Promise(function (resolve, reject) {
-      var done = false;
-      /* 1순위: XHR no-cors (응답은 읽지 않고 전송 성공만 확인) */
-      try {
-        var xhr = new XMLHttpRequest();
-        xhr.open('POST', url, true);
-        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded;charset=UTF-8');
-        xhr.onload = function () { done = true; resolve(); };
-        xhr.onerror = function () { if (!done) fallback(); };
-        xhr.ontimeout = function () { if (!done) fallback(); };
-        xhr.timeout = 12000;
-        xhr.send(body.toString());
-      } catch (e) { fallback(); }
-      /* 2순위: 숨김 iframe 으로 폼 전송 (XHR이 막히는 환경) */
-      function fallback() {
-        if (done) return;
-        done = true;
-        var name = 'jc_sink_' + Date.now();
-        var iframe = document.createElement('iframe');
-        iframe.name = name;
-        iframe.style.cssText = 'position:absolute;width:0;height:0;border:0;left:-9999px';
-        iframe.onload = function () { resolve(); };
-        document.body.appendChild(iframe);
-        var f = document.createElement('form');
-        f.method = 'POST'; f.action = url; f.target = name; f.style.display = 'none';
-        body.forEach(function (v, k) {
-          var i = document.createElement('input');
-          i.type = 'hidden'; i.name = k; i.value = v;
-          f.appendChild(i);
-        });
-        document.body.appendChild(f);
-        f.submit();
-        setTimeout(function () { resolve(); }, 1500);
-      }
+    if (!url) return Promise.reject(new Error('no endpoint'));
+
+    /* 1순위: fetch(no-cors) — 요청은 그대로 전송되고 응답 본문만 읽지 않는다.
+       한 번만 보낸다(중복 접수를 막기 위해 재전송 경로를 두지 않는다). */
+    if (typeof window.fetch === 'function') {
+      return window.fetch(url, { method: 'POST', mode: 'no-cors', body: body })
+        .then(function () { return true; });
+    }
+
+    /* 2순위: fetch 가 없는 아주 오래된 브라우저만 숨김 iframe 으로 전송 */
+    return new Promise(function (resolve) {
+      var name = 'jc_sink_' + Date.now();
+      var iframe = document.createElement('iframe');
+      iframe.name = name;
+      iframe.style.cssText = 'position:absolute;width:0;height:0;border:0;left:-9999px';
+      iframe.onload = function () { resolve(true); };
+      document.body.appendChild(iframe);
+      var f = document.createElement('form');
+      f.method = 'POST'; f.action = url; f.target = name; f.style.display = 'none';
+      body.forEach(function (v, k) {
+        var i = document.createElement('input');
+        i.type = 'hidden'; i.name = k; i.value = v;
+        f.appendChild(i);
+      });
+      document.body.appendChild(f);
+      f.submit();
+      setTimeout(function () { resolve(true); }, 1500);
     });
   }
 
