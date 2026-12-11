@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>지천화학 코리아 | Jichuan Chemical Korea — 유체 연마 · 무정전 활선 절연세정</title>
-<meta name="description" content="공구가 닿지 않는 내부 형상을 마감하는 유체 연마기 JC-LT150, 그리고 전원을 끊지 않고 설비의 절연과 방열을 되돌리는 무정전 활선 절연세정제 JCD-012·018·026. 지천화학 코리아가 중국 Jichuan Chemical의 기술을 국내 현장에 공급하며, ISO·SGS·REACH·IHM 인증 보유 현황과 시공·가공 영상을 함께 제공합니다.">
+<meta name="description" content="공구가 닿지 않는 내부 형상을 마감하는 유체 연마기 JC-LT150, 그리고 전원을 끊지 않고 설비의 절연과 방열을 되돌리는 무정전 활선 절연세정제 JCD-012·018·026. 지천화학 코리아가 중국 Jichuan Chemical의 기술과 표면처리 제품군 7개 시리즈를 국내 현장에 공급하며, 적용 산업 9개 분야, ISO·SGS·REACH·IHM 인증 보유 현황, 시공·가공 영상을 함께 제공합니다.">
 <meta name="theme-color" content="#132A44">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="naver-site-verification" content="84ecdc34204e87434b406818fc6555f1c427586f" />
@@ -413,6 +413,70 @@ form .btn{margin-top:4px}
 /* part chips */
 .parts{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
 .parts li{margin:0;font-size:12.5px;color:var(--ink-2);border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px}
+
+/* product lineup tabs */
+.tabs{margin-top:24px}
+.tablist{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.tablist button{
+  appearance:none;-webkit-appearance:none;font-family:inherit;font-size:13.5px;font-weight:700;
+  cursor:pointer;padding:9px 15px;border-radius:999px;border:1px solid #D3DDE8;background:#fff;color:var(--ink-2);
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.tablist button:hover{border-color:var(--cyan-deep);color:var(--cyan-deep)}
+.tablist button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#EAF5FE}
+.tablist button[aria-selected="true"]:hover{color:#EAF5FE}
+.tabpanel{padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.tabpanel h3{font-size:18px;margin-bottom:8px}
+.tabpanel p.small{font-size:14px;color:var(--ink-2)}
+html.tabs-on .tabpanel{display:none}
+html.tabs-on .tabpanel.is-active{display:block}
+.tabpanel:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@media (max-width:620px){
+  .tablist{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:thin}
+  .tablist button{flex:none}
+}
+.plist{display:grid;gap:0;margin:16px 0 0;padding:0;list-style:none}
+.plist li{display:grid;gap:2px;margin:0;padding:10px 0;border-top:1px solid var(--line)}
+.plist li:first-child{border-top:0;padding-top:0}
+.plist b{font-size:14.5px;font-weight:700;color:var(--ink)}
+.plist span{font-size:13.5px;color:var(--ink-2);line-height:1.65}
+
+/* accordion (details) */
+.acc{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0}
+.acc + .acc{margin-top:10px}
+.acc summary{
+  cursor:pointer;list-style:none;padding:15px 46px 15px 18px;position:relative;
+  font-weight:700;font-size:15.5px;color:var(--ink);line-height:1.5;
+}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"＋";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:17px;font-weight:600;color:var(--cyan-deep)}
+.acc[open] summary::after{content:"－"}
+.acc[open] summary{border-bottom:1px solid var(--line)}
+.acc .acc-body{padding:16px 18px 18px}
+.acc .acc-body > :last-child{margin-bottom:0}
+.acc .acc-body p{font-size:14.5px;color:var(--ink-2);margin:0 0 .8em}
+.sec--dark .acc{background:rgba(255,255,255,.04);border-color:var(--line-d)}
+.sec--dark .acc summary{color:#EAF3FB}
+.sec--dark .acc[open] summary{border-color:var(--line-d)}
+.sec--dark .acc .acc-body p{color:#BDD0E1}
+
+/* application industries */
+.apps{display:grid;gap:12px;margin-top:26px}
+@media (min-width:640px){.apps{grid-template-columns:1fr 1fr}}
+@media (min-width:940px){.apps{grid-template-columns:repeat(3,1fr)}}
+.app{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.app h3{font-size:16px;margin-bottom:6px}
+.app p{font-size:13.5px;color:var(--ink-2);margin:0;line-height:1.68}
+.app .who{display:flex;gap:5px;margin-top:11px}
+.app .who span{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px}
+.app .who .p{background:rgba(37,99,235,.09);color:#1D4ED8}
+.app .who .c{background:rgba(37,150,140,.12);color:#1E7166}
+
+/* narrow desktop nav */
+@media (min-width:900px) and (max-width:1080px){
+  .nav-links{gap:13px;font-size:13px}
+  .nav-cta{padding:7px 12px;font-size:12.5px}
+}
 </style>
 </head>
 <body id="top">
@@ -433,7 +497,8 @@ form .btn{margin-top:4px}
       <a href="#about">회사 소개</a>
       <a href="#afm">유체 연마기</a>
       <a href="#jcd">절연세정제</a>
-      <a href="#video">시공 영상</a>
+      <a href="#lineup">제품 라인업</a>
+      <a href="#apps">적용 분야</a>
       <a href="#cert">인증자료</a>
       <a href="#contact">문의</a>
     </nav>
@@ -447,11 +512,14 @@ form .btn{margin-top:4px}
   <a href="#about">회사 소개</a>
   <a href="#afm">유체 연마기 JC-LT150</a>
   <a href="#jcd">절연세정제 JCD</a>
+  <a href="#lineup">제품 라인업 7종</a>
+  <a href="#apps">적용 산업 9분야</a>
   <a href="#video">시공·가공 영상</a>
   <a href="#cert">인증·시험성적서</a>
   <a href="#case">실증 사례</a>
   <a href="#process">5단계 표준 공정</a>
   <a href="#global">전시회·네트워크</a>
+  <a href="#faq">자주 묻는 질문</a>
   <a href="#contact">문의</a>
 </div>
 
@@ -485,6 +553,8 @@ form .btn{margin-top:4px}
     <ul class="chips">
       <li><a href="#afm">유체 연마기 JC-LT150</a></li>
       <li><a href="#jcd">절연세정제 JCD-012·018·026</a></li>
+      <li><a href="#lineup">본사 제품군 7종</a></li>
+      <li><a href="#apps">적용 산업 9분야</a></li>
       <li><a href="#video">시공·가공 영상</a></li>
       <li><a href="#cert">인증·시험성적서 7종</a></li>
     </ul>
@@ -529,10 +599,26 @@ form .btn{margin-top:4px}
       <div>
         <ul class="facts">
           <li><span class="k">본사 설립</span><span class="v">2011년 · 수출국 한국·일본·베트남·러시아·싱가포르·인도·프랑스 등</span></li>
+          <li><span class="k">본사 경영체계</span><span class="v">ISO 9001 · 14001 · 45001 (본사 공개 기준)</span></li>
+          <li><span class="k">보유 문서</span><span class="v">SGS·EU REACH 시험성적서, MSDS, 수출입 자격</span></li>
           <li><span class="k">사무실</span><span class="v">부산 강서구 명지국제 2로 41 샤인오피스 2104호</span></li>
           <li><span class="k">연마기 공급·기술지원</span><span class="v">지천화학코리아</span></li>
         </ul>
       </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:26px">
+      <table>
+        <caption>역할 구분 — 연구·제조는 본사, 국내 공급·시공은 지천화학코리아</caption>
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">본사 · Jichuan Chemical (중국 둥관)</th><th scope="col">지천화학코리아</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">연구·제조</th><td>표면처리제·연마재·연마 설비의 R&amp;D와 생산. ISO 9001·14001·45001 경영체계, SGS·EU REACH·MSDS 문서 보유</td><td>—</td></tr>
+          <tr><th scope="row">국내 공급</th><td>—</td><td>유체 연마기·절연세정제·표면처리 화학의 국내 공급, 견적·납기·통관 대응</td></tr>
+          <tr><th scope="row">현장</th><td>일본·베트남·러시아·한국·싱가포르·인도·프랑스 등 수출, 전시회·제품 설명회</td><td>무정전 세정 시공, 현장 진단, 지그 설계·시험 가공, 기술 지원</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -579,6 +665,31 @@ form .btn{margin-top:4px}
       </table>
     </div>
 
+    <div class="grid grid--2" style="margin-top:26px">
+      <div class="card">
+        <h3>AFM이 해결하는 것</h3>
+        <ul class="checks">
+          <li><span>교차 구멍·블라인드 홀·복잡 곡면의 버 제거와 엣지 라디우스</span></li>
+          <li><span>공구가 들어가지 않는 내부 통로의 거울면 연마</span></li>
+          <li><span>레이저·EDM 가공 후 남는 재주조층(열영향층) 제거</span></li>
+          <li><span>피팅·밸브·노즐 유로의 유동 저항 조정</span></li>
+          <li><span>공구 자국과 열변색 제거, 표면 조도 개선</span></li>
+          <li><span>다이 통로처럼 좁은 유로의 균일한 삭감으로 치수 교정</span></li>
+          <li><span>수시간 걸리는 수작업 연마를 설비 가공으로 대체</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>왜 통로 안쪽까지 균일한가</h3>
+        <p>
+          연마재는 유압으로 밀려 공작물의 통로를 지나갑니다. 통로가 좁을수록 유량에 대한 저항이 커지므로
+          연마재는 버가 붙은 모서리와 좁은 구간부터 지나가며, 흐르는 방향을 따라 표면을 고르게 다듬습니다.
+          그래서 절삭 공구처럼 한 곳이 과하게 깎이는 일이 적고, 다이 통로처럼 공작물 자체가 유량을
+          제한하는 구조는 별도 지그 없이도 가공할 수 있습니다.
+        </p>
+        <p class="note" style="margin-top:10px">본사 기술 자료 기준 — 가공 방향을 따라 면이 다듬리는 특성상, 내부 표면 조도는 Ra 0.018~0.09 ㎛ 범위로 마감됩니다.</p>
+      </div>
+    </div>
+
     <div class="photos">
       <figure>
         <img src="assets/afm-parts-1.jpg" alt="임펠러, 스크롤 형상, 원판형 부품 등 내부 통로가 복잡한 금속 부품 모음" width="788" height="436" loading="lazy" decoding="async">
@@ -598,7 +709,10 @@ form .btn{margin-top:4px}
       </figure>
     </div>
 
-    <div class="grid grid--2" style="margin-top:26px">
+    <details class="acc" style="margin-top:26px">
+      <summary>장비 상세 구성 — 10개 주요 모듈과 유압·제어 계통</summary>
+      <div class="acc-body">
+    <div class="grid grid--2">
       <div class="card">
         <h3>기계 구성 — 10개 주요 모듈</h3>
         <ul class="mini">
@@ -624,8 +738,13 @@ form .btn{margin-top:4px}
         </p>
       </div>
     </div>
+      </div>
+    </details>
 
-    <div class="table-wrap" style="margin-top:26px">
+    <details class="acc" style="margin-top:12px">
+      <summary>연마재 규격 — 입도별 용도와 적용 소재</summary>
+      <div class="acc-body">
+    <div class="table-wrap">
       <table>
         <caption>연마재 입도별 용도 — 제조사 카탈로그 기준</caption>
         <thead>
@@ -661,6 +780,49 @@ form .btn{margin-top:4px}
         </p>
       </div>
     </div>
+      </div>
+    </details>
+
+    <div class="sec-head" style="margin:34px 0 16px">
+      <h3 style="font-size:clamp(19px,2.9vw,23px)">다른 가공 방식과 비교</h3>
+      <p class="lead" style="margin-top:8px;font-size:15.5px">
+        수작업 연마와 회전 공구가 닿는 곳은 한정되어 있습니다. AFM은 그 바깥을 맡습니다.
+      </p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>가공 방식 비교 — 본사 기술 자료 및 일반 가공 기준</caption>
+        <thead>
+          <tr><th scope="col">방식</th><th scope="col">접근 범위</th><th scope="col">균일성</th><th scope="col">특징</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">유체 연마 (AFM)</th><td>내부 통로·교차 구멍·블라인드 홀·복잡 곡면</td><td>연마재가 지나간 면 전체</td><td>버 제거·모따기·광택을 한 공정에, 자동화 가능</td></tr>
+          <tr><th scope="row">수작업 연마</th><td>공구가 닿는 외부와 개구부</td><td>작업자 숙련도에 좌우</td><td>유연하지만 시간과 편차가 큼, 내부는 사실상 불가</td></tr>
+          <tr><th scope="row">회전 공구 (그라인더·버)</th><td>직선·외부 형상 중심</td><td>국부 접촉, 과삭 위험</td><td>내부 홀·교차 구멍 접근 제한, 재주조층 제거 어려움</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-head" style="margin:34px 0 16px">
+      <h3 style="font-size:clamp(19px,2.9vw,23px)">표면처리 설비 라인업</h3>
+      <p class="lead" style="margin-top:8px;font-size:15.5px">
+        내부는 유체 연마로, 평면은 래핑기로, 전기 설비는 무정전 세정기로 나누어 대응합니다.
+      </p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>본사 제조 설비 — 제조사 카탈로그 기준</caption>
+        <thead>
+          <tr><th scope="col">설비</th><th scope="col">핵심 사양</th><th scope="col">적용</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">유체 연마기 JC-LT150</th><td>Φ150 mm 실린더 · 스트로크 300 mm · 1~16 MPa · 최소 입도 5 ㎛</td><td>내부 통로·교차 구멍 디버링과 광택</td></tr>
+          <tr><th scope="row">고정밀 평면 연마·래핑기</th><td>평탄도 0.002 mm 이하 · 단면(單面) 연마</td><td>금속·합금·세라믹·실리콘 웨이퍼·사파이어의 평면 디버링과 거울 연마</td></tr>
+          <tr><th scope="row">3-in-1 무정전 세정기</th><td>정전기 제거 + 고압 세척 + 저압 세척</td><td>변전소·배전반·부스바·케이블 계통의 무정전 세정</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">세 설비 모두 공작물에 맞춘 지그·픽스처 제작과 시험 가공을 지원합니다. 국내 도입 상담·견적은 지천화학코리아가 진행합니다.</p>
 
     <div class="fields">
       <div class="field-card">
@@ -893,6 +1055,25 @@ form .btn{margin-top:4px}
         </p>
       </div>
     </div>
+
+    <div class="table-wrap" style="margin-top:26px">
+      <table>
+        <caption>무정전 세척 적용 범위 — 본사 기술 자료 기준</caption>
+        <thead>
+          <tr><th scope="col">분류</th><th scope="col">대상 설비</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">정밀 전자 설비</th><td>프로그램 제어 교환기, 전송 장비, 데이터 네트워크, 서버, DCS 카드, 통신·전산실 장비</td></tr>
+          <tr><th scope="row">전기·기계 설비</th><td>발전기, 전동기, 고·저압 배전반, 변압기, 컨택터, 직류반(DC 패널), 각종 제어 스위치, 부스바, 케이블 단자</td></tr>
+          <tr><th scope="row">적용 산업</th><td>전력·통신, 철강·금속, 석유화학, 자동차·조선, 반도체·디스플레이, 의료, 금융·전산, 방산</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      전원을 켠 채 세척하는 이유는 청소 자체가 아니라 예방 정비입니다. 오염은 시간에 비례해 쌓이고,
+      가동 중 발생하는 사고의 간접 손실은 설비 값보다 큽니다. 정밀 설비는 가동을 멈추지 않는 범위에서
+      정기적으로 세척할 때 비용이 가장 적게 듭니다.
+    </p>
   </div>
 </section>
 
@@ -1068,6 +1249,189 @@ form .btn{margin-top:4px}
   </div>
 </section>
 
+<!-- 9-1. 본사 제품군 라인업 -->
+<section class="sec sec--soft" id="lineup">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Lineup</p>
+      <h2>본사 제품군 7개 시리즈</h2>
+      <p class="lead">
+        유체 연마와 무정전 절연세정은 본사 제품군의 두 축입니다. 그 밖에 세정·탈지, 표면 보호·전처리,
+        가공·절삭, 수처리, 연마재까지 표면처리에 필요한 품목을 한자리에서 찾아보실 수 있도록
+        일곱 갈래로 정리했습니다.
+      </p>
+    </div>
+
+    <div class="tabs" data-tabs>
+      <div class="tablist" role="tablist" aria-label="본사 제품군 7개 시리즈">
+        <button type="button" role="tab" id="tb-clean" aria-controls="tp-clean" aria-selected="true" tabindex="0">세정·탈지</button>
+        <button type="button" role="tab" id="tb-polish" aria-controls="tp-polish" aria-selected="false" tabindex="-1">연마·광택</button>
+        <button type="button" role="tab" id="tb-protect" aria-controls="tp-protect" aria-selected="false" tabindex="-1">표면 보호·전처리</button>
+        <button type="button" role="tab" id="tb-machining" aria-controls="tp-machining" aria-selected="false" tabindex="-1">가공·절삭</button>
+        <button type="button" role="tab" id="tb-water" aria-controls="tp-water" aria-selected="false" tabindex="-1">수처리</button>
+        <button type="button" role="tab" id="tb-equip" aria-controls="tp-equip" aria-selected="false" tabindex="-1">표면처리 설비</button>
+        <button type="button" role="tab" id="tb-abrasive" aria-controls="tp-abrasive" aria-selected="false" tabindex="-1">연마재·소모품</button>
+      </div>
+
+      <div class="tabpanel is-active" role="tabpanel" id="tp-clean" aria-labelledby="tb-clean" tabindex="0">
+        <h3>세정·탈지 — 오염의 종류에 맞춰 고릅니다</h3>
+        <p class="small">전원을 끄지 않는 활선 절연세정을 중심으로, 기계유·탄화 슬러지·도장 피막처럼 다른 세정제로는 지워지지 않는 오염까지 대응합니다.</p>
+        <ul class="plist">
+          <li><b>JCD-012 · JCD-018 · JCD-026</b><span>무정전 활선 절연세정제. 절연 파괴 전압 40~78.5 kV, 무잔류 건조.</span></li>
+          <li><b>기계유 제거제 (5 L)</b><span>CNC·기어·설비에 고착된 그리스 잔여물 제거. 비부식성.</span></li>
+          <li><b>엔진 디그리저</b><span>연소된 오일 슬러지와 카본 퇴적물 제거. 철·알루미늄·구리·스테인리스에 사용.</span></li>
+          <li><b>젤형 페인트 스트리퍼</b><span>저취·비부식 젤이 도장층과 녹을 한 번에 제거. 금속 표면용.</span></li>
+          <li><b>태양광 패널 세정액 · 커튼월 유리 세정제</b><span>중성 농축형. 반사방지 코팅·알루미늄 프레임에 영향이 적고 물얼룩 없이 건조됩니다.</span></li>
+          <li><b>정밀 전자 세정제</b><span>PCB·커넥터·릴레이·마이크로 스위치의 산화막·먼지·유분 제거.</span></li>
+        </ul>
+        <p class="small" style="margin-top:14px"><b>주 적용</b> — 배전반·변압기·전동기·통신 장비·PCB·설비 외함</p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="tp-polish" aria-labelledby="tb-polish" tabindex="0">
+        <h3>연마·광택 — 소재와 조도에 맞춘 연마제</h3>
+        <p class="small">다이아몬드·탄화붕소·알루미나를 기재와 목표 조도에 맞춰 배합합니다. 자동·반자동 폴리싱 머신용 액상 제품부터 손 작업용 컴파운드까지.</p>
+        <ul class="plist">
+          <li><b>액상 연마제</b><span>자동·반자동 폴리싱 머신용. 스테인리스·알루미늄·정밀 금속의 거울 광택과 균일한 절삭.</span></li>
+          <li><b>다이아몬드 래핑 컴파운드</b><span>마이크론 다이아몬드 분말. 초경·세라믹·광학 부품의 정밀 래핑.</span></li>
+          <li><b>보론 카바이드 연마 컴파운드</b><span>고순도 탄화붕소. 고경도 소재의 정밀 래핑과 디버링.</span></li>
+          <li><b>연마 슬러리 · 페이스트</b><span>내부 통로와 복잡 형상에 순환 공급하는 슬러리형. AFM 매체와 함께 사용.</span></li>
+          <li><b>고체 연마 왁스</b><span>스테인리스·알루미늄 합금·구리 광택용. 버프 작업에서 거울면 마감.</span></li>
+        </ul>
+        <p class="small" style="margin-top:14px"><b>주 적용</b> — 금형, 광학 렌즈·프리즘, 반도체·웨이퍼, 정밀 금속 부품</p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="tp-protect" aria-labelledby="tb-protect" tabindex="0">
+        <h3>표면 보호·전처리 — 가공 뒤의 부식과 결로를 막습니다</h3>
+        <p class="small">세척과 연마가 끝난 표면은 다시 산화됩니다. 도장·조립·보관 전에 표면을 안정화하는 단계입니다.</p>
+        <ul class="plist">
+          <li><b>상온 흑색화 처리제</b><span>탄소강·볼트·기어·샤프트를 상온 침지로 균일한 흑색 피막 처리. 방청 효과를 겸합니다.</span></li>
+          <li><b>녹 제거제 · 금속 패시베이터</b><span>산화층을 제거한 뒤 표면을 안정화해 재발청을 늦춥니다.</span></li>
+          <li><b>방청 처리제</b><span>보관·운송 중 부식 방지. 도장·조립 전 임시 방청.</span></li>
+          <li><b>김서림 방지 렌즈 스프레이</b><span>안경·보안경·고글에 초친수 피막을 형성해 결로를 막습니다.</span></li>
+          <li><b>정밀 전자 수리제</b><span>접점·PCB의 산화막과 유분을 빨리 날리는 비부식 세정제.</span></li>
+        </ul>
+        <p class="small" style="margin-top:14px"><b>주 적용</b> — 금속 가공품, 볼트·체결류, 전자 접점, 안전 보안경</p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="tp-machining" aria-labelledby="tb-machining" tabindex="0">
+        <h3>가공·절삭 — 공정에 순환 투입하는 가공액</h3>
+        <p class="small">연삭·폴리싱·절삭 공정에 순환 사용하는 수용성 가공액입니다. 소재와 공정에 맞춰 농도와 점도를 조정합니다.</p>
+        <ul class="plist">
+          <li><b>금속 가공 연마액</b><span>연삭·폴리싱 공정순환용. 절삭열과 공구 마모를 줄이고 가공면 광택을 유지합니다.</span></li>
+          <li><b>연마 유체 (폴리싱 리퀴드)</b><span>금형·하드웨어·전자부품 가공면의 광택과 버 제거.</span></li>
+          <li><b>절삭유 · 가공액</b><span>CNC 가공의 윤활·냉각. 소재와 가공 조건에 맞춰 선택합니다.</span></li>
+        </ul>
+        <p class="small" style="margin-top:14px"><b>주 적용</b> — 금형 가공, 하드웨어·장비 부품, 전자부품 가공</p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="tp-water" aria-labelledby="tb-water" tabindex="0">
+        <h3>수처리 — 폐수 부하를 낮추는 약품</h3>
+        <p class="small">표면처리 공정 뒤에 남는 세척 폐수와 공정 폐수의 부하를 낮추는 약품입니다.</p>
+        <ul class="plist">
+          <li><b>암모니아성 질소 제거제</b><span>산업 폐수의 암모니아성 질소 저감. 방류 기준 대응.</span></li>
+          <li><b>COD 제거제</b><span>유기물 부하 저감. 폐수 처리 공정에 투입.</span></li>
+        </ul>
+        <p class="small" style="margin-top:14px"><b>주 적용</b> — 도금·표면처리·화학 공정 폐수, 산업 폐수처리장</p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="tp-equip" aria-labelledby="tb-equip" tabindex="0">
+        <h3>표면처리 설비 — 연마와 세정을 기계로</h3>
+        <p class="small">내부는 유체 연마로, 평면은 래핑기로, 전기 설비는 무정전 세정기로 나누어 대응합니다.</p>
+        <ul class="plist">
+          <li><b>유체 연마기 JC-LT150</b><span>Φ150 mm 실린더·스트로크 300 mm·1~16 MPa. 내부 통로 디버링·광택.</span></li>
+          <li><b>고정밀 평면 연마·래핑기</b><span>평탄도 0.002 mm 이하. 금속·세라믹·실리콘 웨이퍼·사파이어 평면 연마.</span></li>
+          <li><b>3-in-1 무정전 세정기</b><span>정전기 제거·고압 세척·저압 세척을 한 대에. 변전소·배전반·부스바.</span></li>
+        </ul>
+        <p class="small" style="margin-top:14px"><b>국내 도입</b> — 상담·견적·지그 설계·시험 가공·기술 지원은 지천화학코리아가 진행합니다.</p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="tp-abrasive" aria-labelledby="tb-abrasive" tabindex="0">
+        <h3>연마재·소모품 — 장비와 함께 쓰는 재료</h3>
+        <p class="small">연마 품질은 장비보다 매체에서 갈립니다. 공작물의 소재·형상·목표 조도에 맞춰 입도와 점도를 맞춥니다.</p>
+        <ul class="plist">
+          <li><b>AFM용 고분자 연마 매체</b><span>반고체 탄성 매체. 입도·점도·경도를 공작물에 맞춰 공급.</span></li>
+          <li><b>보론 카바이드 파우더 (99%)</b><span>고순도 탄화붕소 분말. 래핑 컴파운드·연마 슬러리의 원료.</span></li>
+          <li><b>브라운 퓨즈드 알루미나 미디어</b><span>모스 경도 9. 배럴·진동 연마용 세라믹 미디어.</span></li>
+          <li><b>연마 패드 · 고체 왁스 · 다이아몬드 컴파운드</b><span>평면 래핑과 버프 광택용 소모품.</span></li>
+        </ul>
+        <p class="small" style="margin-top:14px"><b>주 적용</b> — AFM 연마기, 평면 래핑기, 버프·배럴 연마</p>
+      </div>
+    </div>
+
+    <p class="note">
+      위 라인업은 본사(Jichuan Chemical) 공식 제품군을 기준으로 정리했습니다. 국내 공급 품목·규격·최소 수량·납기는
+      지천화학코리아로 문의해 주십시오. 본사는 최소 주문 수량 없이 샘플부터 소량·대량까지 대응하며,
+      제품·포장 규격(200·100·50·25·10 kg 등)은 주문에 맞춰 조정됩니다(본사 기준).
+      찾는 품목이 없으면 <a href="#contact">문의</a>로 알려 주십시오.
+    </p>
+  </div>
+</section>
+
+<!-- 9-2. 적용 산업 -->
+<section class="sec" id="apps">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Industries</p>
+      <h2>적용 산업 9개 분야</h2>
+      <p class="lead">
+        같은 부품이라도 산업마다 요구하는 표면과 관리 기준이 다릅니다.
+        각 분야에서 연마가 필요한 지점과 세정이 필요한 지점을 함께 표시했습니다.
+      </p>
+    </div>
+    <div class="apps">
+      <div class="app">
+        <h3>반도체</h3>
+        <p>진공·플라즈마 장비 부품의 내부 통로 마감, 웨이퍼·사파이어 평면 연마, 정전기와 분진 관리.</p>
+        <div class="who"><span class="p">연마</span><span class="c">세정</span></div>
+      </div>
+      <div class="app">
+        <h3>항공우주</h3>
+        <p>블레이드·임펠러·유압 밸브의 엣지 라디우스와 표면 조도, EDM·레이저 가공 후 재주조층 제거, 유로 저항 조정.</p>
+        <div class="who"><span class="p">연마</span></div>
+      </div>
+      <div class="app">
+        <h3>3C 전자</h3>
+        <p>PCB 플럭스 잔류물과 커넥터 접점 산화막 제거, 미세 부품의 버 제거.</p>
+        <div class="who"><span class="p">연마</span><span class="c">세정</span></div>
+      </div>
+      <div class="app">
+        <h3>자동차 부품</h3>
+        <p>인젝터·터보 하우징·변속기 부품의 내부 유로, 다이캐스팅·단조 버 제거와 금형 마감.</p>
+        <div class="who"><span class="p">연마</span></div>
+      </div>
+      <div class="app">
+        <h3>광학 유리</h3>
+        <p>렌즈·프리즘·광학 부품의 래핑과 광택, 평면 연마기의 평탄도 관리.</p>
+        <div class="who"><span class="p">연마</span></div>
+      </div>
+      <div class="app">
+        <h3>CNC 가공</h3>
+        <p>절삭 버와 공구 자국 제거, 교차 구멍·블라인드 홀 내부 마감, 가공액 관리.</p>
+        <div class="who"><span class="p">연마</span><span class="c">세정</span></div>
+      </div>
+      <div class="app">
+        <h3>의료</h3>
+        <p>캐뉼라·수술기구의 가는 관 내부와 복잡 곡면 연마, 미세 버·스크래치 제거.</p>
+        <div class="who"><span class="p">연마</span><span class="c">세정</span></div>
+      </div>
+      <div class="app">
+        <h3>알루미늄</h3>
+        <p>압출 다이와 금형의 통로 마감, 알루미늄 부품 광택, 흑색화·도장 전 표면 처리.</p>
+        <div class="who"><span class="p">연마</span><span class="c">전처리</span></div>
+      </div>
+      <div class="app">
+        <h3>건축·플랜트</h3>
+        <p>커튼월 유리와 태양광 패널 세정, 전기실 배전반·변압기 무정전 세정.</p>
+        <div class="who"><span class="c">세정</span></div>
+      </div>
+    </div>
+    <p class="note">
+      분야별 요구 사양은 현장 조건에 따라 달라집니다. 부품 도면이나 설비 사진을 보내 주시면
+      적용 방식과 시험 가공 여부를 함께 검토합니다.
+    </p>
+  </div>
+</section>
+
 <!-- 10. 시공·가공 영상 -->
 <section class="sec sec--dark" id="video" style="border-top:1px solid rgba(160,205,240,.16)">
   <div class="wrap">
@@ -1194,9 +1558,124 @@ form .btn{margin-top:4px}
         <p>미국·싱가포르, 일본·호주, UAE·우간다·인도네시아, 한국</p>
       </div>
     </div>
+    <p class="small" style="margin-top:24px;font-weight:700;color:var(--ink-2)">수출국</p>
+    <ul class="parts">
+      <li>한국</li><li>일본</li><li>베트남</li><li>러시아</li><li>싱가포르</li><li>인도</li><li>프랑스</li><li>미국</li><li>호주</li><li>UAE</li><li>인도네시아</li><li>우간다</li>
+    </ul>
+    <p class="note">
+      본사 제품은 위 국가를 포함한 수십 개국에 공급되며, 풍력·화력·태양광·수력 발전, 철강, 전력 공급,
+      자동차, 타이어, 통신, 화학, 병원, 주거 단지, 공항 등 60여 개 산업 분야에서 사용됩니다.
+      전시회·설명회 일정은 본사 공개 자료 기준입니다.
+    </p>
     <p class="note">
       본사 공식 홈페이지 — <a href="https://www.jichuan-chemical.com/" target="_blank" rel="noopener noreferrer">www.jichuan-chemical.com ↗</a>
     </p>
+  </div>
+</section>
+
+<!-- 12-1. 자주 묻는 질문 -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>자주 묻는 질문</h2>
+      <p class="lead">도입 전에 가장 많이 확인하시는 항목을 모았습니다. 더 자세한 내용은 전화나 문의 폼으로 알려 주십시오.</p>
+    </div>
+
+    <details class="acc" open>
+      <summary>전원을 끄지 않고 세척해도 정말 안전한가요?</summary>
+      <div class="acc-body">
+        <p>
+          JCD 세정제는 액체 상태에서도 절연 파괴 전압 40~78.5 kV를 유지합니다. 22.9 kV 배전 계통의
+          상전압(13.2 kV)과 비교하면 3~6배의 여유가 있고, 2.5 mm 간격 기준으로는 공기(7~8 kV)보다
+          월등히 높은 수치입니다. 다만 실제 작업은 설비 상태·이격거리·오염도에 대한 사전 진단을 거쳐
+          진행합니다.
+        </p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>어떤 설비까지 무정전으로 세척할 수 있나요?</summary>
+      <div class="acc-body">
+        <p>
+          정밀 전자 설비(프로그램 제어 교환기, 전송 장비, 서버, DCS 카드, 통신·전산실)와
+          전기·기계 설비(발전기, 전동기, 고·저압 배전반, 변압기, 컨택터, 직류반, 부스바, 케이블 단자)가
+          대상입니다. 고소 작업이 필요한 설비는 2인 1조와 보호구 착용을 전제로 진행합니다.
+        </p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>유체 연마는 어떤 부품에 쓰나요?</summary>
+      <div class="acc-body">
+        <p>
+          회전 공구가 들어갈 수 없는 내부 형상이 대상입니다. 교차 구멍·블라인드 홀이 있는 유압·밸브 블록,
+          임펠러, 금형 인서트와 압출 다이, 3D 프린트 부품, 의료용 캐뉼라, 배관 이음 등입니다.
+          외부 평면은 평면 연마기로 나누어 진행합니다.
+        </p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>시험 가공이나 샘플 테스트가 가능한가요?</summary>
+      <div class="acc-body">
+        <p>
+          가능합니다. 공작물 도면과 가공 목표(버 제거·모따기·표면 조도)를 알려 주시면 지그 설계와
+          시험 가공을 검토합니다. 본사는 시험 가공용 샘플을 접수하고 있으며, 세정제도 소량 샘플로
+          현장 적용성을 먼저 확인하실 수 있습니다.
+        </p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>지그는 어떻게 준비하나요?</summary>
+      <div class="acc-body">
+        <p>
+          장비 기본 구성에 공작물에 맞춘 지그 설계·제작 1세트가 포함됩니다. 형상이 바뀌면 지그를 추가로
+          제작하며, 다이 통로처럼 공작물 자체가 유량을 제한하는 구조는 지그 없이 가공할 수 있는 경우도
+          있습니다.
+        </p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>인증서나 시험성적서 사본을 받을 수 있나요?</summary>
+      <div class="acc-body">
+        <p>
+          네. ISO 9001·14001, SGS RoHS, EU REACH SVHC, 선박 IHM 검사 보고서, 물질안전보건자료(SDS)
+          사본을 요청하시면 제공해 드립니다. 홈페이지에는 원문 PDF 대신 보유 현황만 표기하고 있습니다.
+        </p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>소량·시제품도 주문할 수 있나요?</summary>
+      <div class="acc-body">
+        <p>
+          본사는 최소 주문 수량 없이 샘플부터 소량·대량까지 대응합니다. 제품·포장 규격(200·100·50·25·10 kg 등)도
+          주문에 맞춰 조정할 수 있습니다(본사 기준).
+        </p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>견적과 납기는 얼마나 걸리나요?</summary>
+      <div class="acc-body">
+        <p>
+          품목·수량·재고에 따라 달라집니다. 문의 내용을 접수하면 확인 후 순차적으로 회신드리며,
+          납기와 통관 일정은 견적 시 함께 안내합니다. 급하신 건은 전화로 알려 주시면 더 빠르게 확인합니다.
+        </p>
+      </div>
+    </details>
+
+    <div class="callout">
+      <h3>찾는 제품이나 사례가 없으신가요?</h3>
+      <p>
+        설비 사진, 부품 도면, 오염 상태를 알려 주시면 적용 모델과 공정을 함께 검토합니다.
+        <a href="tel:+82517114916">051-711-4916</a> · <a href="tel:+821039078527">010-3907-8527</a> ·
+        <a href="mailto:jichuan@jichuan-chemical.co.kr">jichuan@jichuan-chemical.co.kr</a>
+      </p>
+    </div>
   </div>
 </section>
 
@@ -1316,9 +1795,12 @@ form .btn{margin-top:4px}
           <li><a href="#about">회사 소개</a></li>
           <li><a href="#afm">유체 연마기 JC-LT150</a></li>
           <li><a href="#jcd">절연세정제 JCD</a></li>
+          <li><a href="#lineup">제품 라인업 7종</a></li>
+          <li><a href="#apps">적용 산업 9분야</a></li>
           <li><a href="#video">시공·가공 영상</a></li>
           <li><a href="#cert">인증·시험성적서</a></li>
           <li><a href="#case">실증 사례</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
           <li><a href="#contact">문의</a></li>
         </ul>
       </div>
@@ -1361,6 +1843,38 @@ form .btn{margin-top:4px}
       }
     });
   }
+
+  var tabRoots = document.querySelectorAll('[data-tabs]');
+  Array.prototype.forEach.call(tabRoots, function (root) {
+    var btns = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
+    if (!btns.length || btns.length !== panels.length) return;
+    var current = 0;
+    function select(i, focus) {
+      current = i;
+      btns.forEach(function (b, j) {
+        b.setAttribute('aria-selected', j === i ? 'true' : 'false');
+        b.setAttribute('tabindex', j === i ? '0' : '-1');
+      });
+      panels.forEach(function (p, j) {
+        p.classList.toggle('is-active', j === i);
+      });
+      if (focus) btns[i].focus();
+    }
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () { select(i); });
+      b.addEventListener('keydown', function (e) {
+        var k = e.key, next = null;
+        if (k === 'ArrowRight') next = (current + 1) % btns.length;
+        else if (k === 'ArrowLeft') next = (current - 1 + btns.length) % btns.length;
+        else if (k === 'Home') next = 0;
+        else if (k === 'End') next = btns.length - 1;
+        if (next !== null) { e.preventDefault(); select(next, true); }
+      });
+    });
+    select(0);
+    document.documentElement.classList.add('tabs-on');
+  });
 
   var form = document.getElementById('contactForm');
   if (form) {
