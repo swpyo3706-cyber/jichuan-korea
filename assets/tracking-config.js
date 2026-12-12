@@ -25,7 +25,15 @@ window.JC_TRACKING = {
   },
 
   /* 2) 추적 ID — 발급받은 값을 따옴표 안에 넣으면 그 순간부터 켜집니다. */
-  ga4Id: '',                     /* 예: 'G-ABC1234XYZ' (GA4 측정 ID) */
+
+  /* GA4 — 2026-12-12 발급. GA4 웹 스트림의 'Google 태그 설정 → 직접 설치' 방식이
+     Google Tag Manager 컨테이너(GTM-W43P8ZBJ)이고, 그 컨테이너 안에 GA4 스트림
+     (측정 ID G-C3Q836JFS7)의 Google 태그 설정이 들어 있습니다.
+     → 컨테이너만 불러오면 page_view·향상 측정 이벤트가 자동 전송되므로
+        ga4Id(G- 측정 ID 직접 설치)는 비워 둡니다. 둘 다 넣으면 page_view가 두 번 집계됩니다. */
+  gtmId: 'GTM-W43P8ZBJ',         /* Google Tag Manager 컨테이너 (GA4 연결용) */
+  ga4Id: '',                     /* 예: 'G-ABC1234XYZ' — GTM 없이 gtag.js를 직접 붙일 때만 사용 */
+
   googleAdsConversionId: '',     /* 예: 'AW-123456789' (구글 검색광고 전환 ID) */
   googleAdsConversionLabel: '',  /* 예: 'AbC-D_efGhIj' (전환 액션 라벨. ID와 함께 넣어야 동작) */
   metaPixelId: '',               /* 예: '1234567890123456' (Meta 픽셀 ID — 페이스북·인스타그램) */
@@ -35,6 +43,6 @@ window.JC_TRACKING = {
   naverConversionType: '4',
   naverUseTrans: false,
 
-  /* GA4 전환 이벤트 이름 */
+  /* GA4 전환 이벤트 이름 — GTM 컨테이너에서 이 이름(dataLayer 이벤트)으로 트리거를 걸어 집계합니다. */
   leadEventName: 'generate_lead'
 };

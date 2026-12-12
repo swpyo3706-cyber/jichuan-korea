@@ -179,9 +179,14 @@
   for (var i = 0; i < forms.length; i++) bind(forms[i]);
 
   /* ---------- 3. 전화 연결 클릭도 GA4 에 남깁니다 ---------- */
+  /* GTM 컨테이너로 GA4 를 붙였을 때(gtmId)도 dataLayer 로 보내야 GTM 에서 집계할 수 있습니다. */
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
-    if (!a || !window.gtag || !CFG.ga4Id) return;
-    window.gtag('event', 'phone_click', { page_path: location.pathname, phone: a.getAttribute('href') });
+    if (!a || !window.gtag || !(CFG.ga4Id || CFG.gtmId)) return;
+    var params = { page_path: location.pathname, phone: a.getAttribute('href') };
+    try {
+      window.dataLayer.push({ event: 'phone_click', page_path: params.page_path, phone: params.phone });
+      if (CFG.ga4Id) window.gtag('event', 'phone_click', params);
+    } catch (e2) {}
   });
 })();
